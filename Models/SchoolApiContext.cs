@@ -1,17 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
-namespace SchollApi.Models
+namespace SchollApi.Models;
+
+public class SchollApiContext : DbContext
 {
-    public class SchollApiContext : DbContext
+    public SchollApiContext(DbContextOptions<SchollApiContext> options) : base(options)
     {
-         public SchoolApiContext(DbContextOptions<SchoolApiContext> options) : base(options)
-        {
-            
-        }
-
-        public DbSet<Course> Courses {get; set;}
     }
+
+    public DbSet<Course> Courses { get; set; }
 }

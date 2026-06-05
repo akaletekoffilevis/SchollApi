@@ -1,59 +1,18 @@
-# .NET project specific
+# Build
 bin/
 obj/
-*.user
-*.userosscache
-*.sln.docstates
+
+# IDE
+.vs/
 .vscode/
 .idea/
+*.user
 *.suo
-*.pidb
-*.log
-*.tmp
-*.temp
-[Bb]in
-[Oo]bj
-[Rr]elease
-[xX]64
-[xX]86
-[Ww]in32
-[Uu]ploads
-[Ll]og[fF]iles
-[Tt]est[rR]esult*
-[Bb]uild[Ll]og.*
-*.[Pp]ublish.xml
-*.[cC]ache
-[Dd]ebug*
-[Dd]ebugPublic*
-[Tt]emp
-[Jj]ava[Ss]cript
-[Pp]ackages
-[Pp]ackage[Rr]elease
-[Uu]pload[Cc]ache
-[Uu]pload[Tt]emp
-[Mm]ics[Rr]elease
-[Mm]ics[Tt]emp
-[Oo]ut
-[Oo]ut[Pp]ut
-[Rr]elease[Tt]emp
-[Ss]tream[Ee]vents
-[Tt]ests
+*.sln.docstates
 
-# Visual Studio
-.vs/
-*.vcproj
-*.vcxproj
-*.csproj
-*.vbproj
-*.vcxproj.filters
-*.vcxproj.user
-*.vcxproj.user.filters
-*.vcxproj.user.natvis
-*.vcxproj.user.natvis.?
-*.vcxproj.user.natvis.??
-*.vcxproj.user.natvis.???
-*.vcxproj.user.natvis.????
-
-# OS generated files
+# OS
 .DS_Store
 Thumbs.db
+
+# Database
+*.db
