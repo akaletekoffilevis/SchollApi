@@ -1,59 +1,43 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using SchollApi.Models;
+using SchoolApi.DTOs;
+using SchoolApi.Services;
 
-namespace SchollApi.Controllers;
+namespace SchoolApi.Controllers;
 
 [ApiController]
-[Route("api/courses")]
+[Route("api/[controller]")]
 public class CoursesController : ControllerBase
 {
-    private readonly SchollApiContext _db;
-
-    public CoursesController(SchollApiContext db)
-    {
-        _db = db;
-    }
+    private readonly ICourseService _service;
+    public CoursesController(ICourseService service) => _service = service;
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Course>>> Get()
-    {
-        return await _db.Courses.ToListAsync();
-    }
+    public async Task<ActionResult<PagedResult<CourseDto>>> GetAll([FromQuery] QueryParams qp) =>
+        Ok(await _service.GetAllAsync(qp));
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<Course>> Get(int id)
+    public async Task<ActionResult<CourseDto>> GetById(int id)
     {
-        var course = await _db.Courses.FindAsync(id);
-        return course is null ? NotFound() : Ok(course);
+        var c = await _service.GetByIdAsync(id);
+        return c is null ? NotFound() : Ok(c);
     }
 
     [HttpPost]
-    public async Task<ActionResult<Course>> Post(Course course)
+    public async Task<ActionResult<CourseDto>> Create(CreateCourseDto dto)
     {
-        _db.Courses.Add(course);
-        await _db.SaveChangesAsync();
-        return CreatedAtAction(nameof(Get), new { id = course.Id }, course);
+        var c = await _service.CreateAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = c.Id }, c);
     }
 
     [HttpPut("{id:int}")]
-    public async Task<ActionResult<Course>> Put(int id, Course course)
+    public async Task<ActionResult<CourseDto>> Update(int id, UpdateCourseDto dto)
     {
-        if (id != course.Id) return BadRequest();
-
-        _db.Entry(course).State = EntityState.Modified;
-        await _db.SaveChangesAsync();
-        return NoContent();
+        var c = await _service.UpdateAsync(id, dto);
+        return c is null ? NotFound() : Ok(c);
     }
 
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult> Delete(int id)
-    {
-        var course = await _db.Courses.FindAsync(id);
-        if (course is null) return NotFound();
-
-        _db.Courses.Remove(course);
-        await _db.SaveChangesAsync();
-        return NoContent();
-    }
+    public async Task<ActionResult> Delete(int id) =>
+        await _service.DeleteAsync(id) ? NoContent() : NotFound();
 }
